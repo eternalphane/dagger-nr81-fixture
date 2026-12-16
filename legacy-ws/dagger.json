@@ -1,0 +1,29 @@
+{
+  "name": "legacy-app",
+  "engineVersion": "v1.0.0-beta.30",
+  "sdk": "dang",
+  "toolchains": [
+    {
+      "name": "cfg",
+      "source": "./.dagger/modules/cfg",
+      "customizations": [
+        {
+          "argument": "s",
+          "default": "hello"
+        },
+        {
+          "argument": "lst",
+          "default": "one,two"
+        },
+        {
+          "argument": "b",
+          "default": "true"
+        },
+        {
+          "argument": "big",
+          "default": "9223372036854775807"
+        }
+      ]
+    }
+  ]
+}

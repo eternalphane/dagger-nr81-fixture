@@ -1,0 +1,23 @@
+"""
+team-b's producer. Its constructor takes a Container from another workspace
+(team-c, installed in this workspace as `cfacade`), and it produces a File and
+a Directory.
+"""
+type Builder {
+  let toolchain: Container!
+
+  new(toolchain: Container!) {
+    self.toolchain = toolchain
+    self
+  }
+
+  binary(): File! {
+    self.toolchain.file("/marker.txt")
+  }
+
+  markerDir(): Directory! {
+    self.toolchain
+      .withNewFile("/nr81-dir/note.txt", "hello-dir-from-team-b")
+      .directory("/nr81-dir")
+  }
+}

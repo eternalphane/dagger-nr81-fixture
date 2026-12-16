@@ -1,0 +1,18 @@
+"""
+Minimal leaf provider for the N-R8-1 fixture: one scratch Container carrying a
+marker file so consumers can prove which workspace produced it.
+
+NOTE: the member is `ctr`, not `container`. In Dang a type member shadows the
+core `container` constructor for that whole type, so a member named `container`
+whose body calls `container` recurses forever. The public name `container` is
+supplied by team-c's facade, not by this module.
+"""
+type Toolchain {
+  new() {
+    self
+  }
+
+  ctr(): Container! {
+    container.withNewFile("/marker.txt", "hello-from-team-c")
+  }
+}

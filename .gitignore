@@ -1,0 +1,2 @@
+# Inline pinned sources (@<sha>) do not need a lock entry; keep fixture clean.
+dagger.lock

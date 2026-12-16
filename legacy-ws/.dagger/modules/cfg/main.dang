@@ -1,0 +1,42 @@
+"""
+Legacy workspace settings control module (N-R8-1).
+
+Independent from the pinned subdirectory install assertions: this module only
+observes that legacy `dagger.json` toolchain customizations (string / list /
+bool / >2^53 integer) load and reach constructor arguments as effective
+settings.
+
+Note: legacy `customizations[].default` is a JSON string in the schema, so the
+large integer travels as the decimal string `9223372036854775807`; the engine
+converts it to `Int!` for the constructor (64-bit platform).
+"""
+type Cfg {
+  s: String!
+  lst: [String!]!
+  b: Boolean!
+  big: Int!
+
+  new(s: String!, lst: [String!]!, b: Boolean!, big: Int!) {
+    self.s = s
+    self.lst = lst
+    self.b = b
+    self.big = big
+    self
+  }
+
+  echoS: String! {
+    s
+  }
+
+  echoLst: [String!]! {
+    lst
+  }
+
+  echoB: Boolean! {
+    b
+  }
+
+  echoBig: String! {
+    toString(big)
+  }
+}

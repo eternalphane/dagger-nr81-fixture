@@ -1,0 +1,13 @@
+# team-b: mid-tier provider with an out-edge.
+# builder needs a Container that team-c provides; team-c's facade is installed
+# here as `cfacade` from a pinned monorepo subdirectory commit (never installed
+# by the consumer workspace).
+[modules.builder]
+source = ".dagger/modules/builder"
+main = true
+
+[modules.builder.settings]
+toolchain = "dag://cfacade/container"
+
+[modules.cfacade]
+source = "github.com/eternalphane/dagger-nr81-fixture/team-c/.dagger/modules/cfacade@<SHA_C>"

@@ -1,0 +1,7 @@
+name = "cfacade"
+engineVersion = "v1.0.0-beta.30"
+
+[runtime]
+  source = "dang"
+
+# Hand-written stand-in for a generated facade. P2-b shape: no [[dependencies]].

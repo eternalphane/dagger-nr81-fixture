@@ -1,0 +1,24 @@
+"""
+Hand-written stand-in for the generated facade of workspace team-c.
+
+Mirrors the generated shape: no [[dependencies]], the leaf opens the provider
+workspace from this module's own Git ref and resolves a relative typed URI
+there. Installed into team-b at a pinned commit of this monorepo subdirectory.
+"""
+
+type Cfacade {
+  """
+  Private zero-arg helper: not a Workspace field.
+  """
+  let providerWorkspace: Workspace! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    let ref = currentModule.gitRef
+    if (ref == null) {
+      raise "cfacade: install this module from a Git source pinned to a commit"
+    }
+    ref.asWorkspace(cwd: currentModule.sourceSubpath)
+  }
+
+  container: Container! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    providerWorkspace.resolve("dag+container://toolchain/ctr").container
+  }
+}

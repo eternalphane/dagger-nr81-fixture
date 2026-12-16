@@ -1,0 +1,43 @@
+"""
+Hand-written stand-in for the generated facade of workspace team-b.
+
+Mirrors the generated shape: no [[dependencies]], so team-b's own wiring
+(builder.settings.toolchain -> cfacade) stays in team-b's dagger.toml and is
+only visible through the provider workspace opened here.
+"""
+
+type Bfacade {
+  let providerWorkspace: Workspace! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    let ref = currentModule.gitRef
+    if (ref == null) {
+      raise "bfacade: install this module from a Git source pinned to a commit"
+    }
+    ref.asWorkspace(cwd: currentModule.sourceSubpath)
+  }
+
+  """The commit SHA of this module's Git ref (null guard raises)."""
+  gitRefOf(): String! {
+    let ref = currentModule.gitRef
+    if (ref == null) {
+      raise "bfacade: install this module from a Git source pinned to a commit"
+    }
+    ref.commitSha
+  }
+
+  """The module's sourceSubpath, as reported by currentModule."""
+  subpath(): String! {
+    currentModule.sourceSubpath
+  }
+
+  binary: File! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    providerWorkspace.resolve("dag+file://builder/binary").file
+  }
+
+  markerDir: Directory! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    providerWorkspace.resolve("dag+directory://builder/marker-dir").directory
+  }
+
+  container: Container! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    providerWorkspace.resolve("dag+container://cfacade/container").container
+  }
+}

@@ -1,0 +1,10 @@
+"""
+Minimal root module for the legacy `dagger.json` workspace. Present so
+`dagger workspace doctor` can load every ambient module without a failure
+diagnostic; the legacy settings control targets the `cfg` toolchain module.
+"""
+type LegacyApp {
+  ping(): String! {
+    "pong"
+  }
+}

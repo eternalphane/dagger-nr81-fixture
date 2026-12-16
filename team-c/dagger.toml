@@ -1,0 +1,4 @@
+# team-c: leaf provider workspace. Produces the Container every other team wires in.
+[modules.toolchain]
+source = ".dagger/modules/toolchain"
+main = true
