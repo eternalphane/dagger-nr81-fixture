@@ -1,0 +1,12 @@
+# c8b fixture workspace: emitted facade shape installed from a pinned git
+# subdirectory + provider function body resolving back to that facade.
+#
+# The provider workspace installs the emitted facade module under the same
+# alias used by the consumer (`c8b-facade`) so `provider.artifact` can resolve
+# `dag://c8b-facade/leaf` back into the facade, forming the back edge.
+[modules.provider]
+source = ".dagger/modules/provider"
+
+[modules.c8b-facade]
+source = ".dagger/modules/c8b-facade"
+main = true

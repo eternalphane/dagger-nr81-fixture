@@ -1,0 +1,13 @@
+"""
+c8b provider: artifact function body resolves back to the emitted facade's
+leaf in the provider workspace, forming the synthetic-workspace back edge.
+"""
+type Provider {
+  probe(): String! {
+    "provider-ok"
+  }
+
+  artifact(ws: Workspace!): File! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    ws.resolve("dag://c8b-facade/leaf").file
+  }
+}
