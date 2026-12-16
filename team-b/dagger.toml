@@ -10,4 +10,4 @@ main = true
 toolchain = "dag://cfacade/container"
 
 [modules.cfacade]
-source = "github.com/eternalphane/dagger-nr81-fixture/team-c/.dagger/modules/cfacade@<SHA_C>"
+source = "github.com/eternalphane/dagger-nr81-fixture/team-c/.dagger/modules/cfacade@11bde97933ba69ebc52b12264b3e2995a4e07fcd"
