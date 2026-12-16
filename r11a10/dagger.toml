@@ -1,0 +1,8 @@
+[modules.provider]
+source = ".dagger/modules/provider"
+
+[modules.other]
+source = ".dagger/modules/other"
+
+[modules.syncprobe]
+source = ".dagger/modules/syncprobe"

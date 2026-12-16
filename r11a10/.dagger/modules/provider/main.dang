@@ -1,0 +1,98 @@
+"""
+Collection/provider fixture covering:
+
+- >=2 File leaves (`banner`, `fileA`, `fileB`).
+- >=2 Directory leaves (`dirA`, `dirB`).
+- >=2 Container leaves (`containerA`, `containerB`).
+- Cross-module same-name artifact: `banner` also exists in module `other`.
+- Same module + path + type with different collection-dimension presence:
+    path `provider/targets/bases/image`, type Container.
+    * Bases batch field `image`  -> inner base dimension absent.
+    * Base item field  `image`  -> inner base dimension present.
+- Nested collections (`Targets` -> `Bases`) for `!dim` and keyed queries.
+"""
+type Provider {
+  """File shared by name with module `other` (cross-module same name)."""
+  banner: File! {
+    directory.withNewFile("banner.txt", "provider-banner").file("banner.txt")
+  }
+
+  """First of two top-level File artifacts."""
+  fileA: File! {
+    directory.withNewFile("file-a.txt", "file-a").file("file-a.txt")
+  }
+
+  """Second of two top-level File artifacts."""
+  fileB: File! {
+    directory.withNewFile("file-b.txt", "file-b").file("file-b.txt")
+  }
+
+  """First of two top-level Directory artifacts."""
+  dirA: Directory! {
+    directory.withNewFile("dir-a.txt", "dir-a")
+  }
+
+  """Second of two top-level Directory artifacts."""
+  dirB: Directory! {
+    directory.withNewFile("dir-b.txt", "dir-b")
+  }
+
+  """First of two top-level Container artifacts."""
+  containerA: Container! {
+    container.withNewFile("/marker", "container-a")
+  }
+
+  """Second of two top-level Container artifacts."""
+  containerB: Container! {
+    container.withNewFile("/marker", "container-b")
+  }
+
+  """Targets keyed by target name; nested Bases adds a second dimension."""
+  targets: Targets! {
+    Targets(keys: ["libc-linux", "libc-darwin"])
+  }
+}
+
+type Targets @collection {
+  keys: [String!]! @keys
+
+  target(name: String!): Target! @get {
+    Target(name: name)
+  }
+}
+
+type Target {
+  pub name: String!
+
+  image: Container! {
+    container.withNewFile("/marker", "target:" + name)
+  }
+
+  bases: Bases! {
+    Bases(keys: ["glibc", "musl"])
+  }
+}
+
+type Bases @collection {
+  keys: [String!]! @keys
+
+  base(name: String!): Base! @get {
+    Base(name: name)
+  }
+
+  """
+  Batch field on the collection: same path and type as Base.image but the
+  inner base dimension is absent. It still carries the outer target dimension.
+  """
+  image: Container! {
+    container.withNewFile("/marker", "bases-batch")
+  }
+}
+
+type Base {
+  pub name: String!
+
+  image: Container! {
+    container.withNewFile("/marker", "base:" + name)
+  }
+}

@@ -1,0 +1,32 @@
+"""
+Live/synthetic parity harness for the collection fixture.
+"""
+type Syncprobe {
+  liveUris(ws: Workspace!): [String!]! {
+    ws.artifacts(include: ["provider", "other"]).items
+      .{{moduleName, path, uri(dimensionKeys: true, typeAssertion: true)}}
+      .map { a => a.moduleName + " | " + a.path.join("/") + " | " + a.uri }
+  }
+
+  liveRoundTrip(ws: Workspace!, address: String!): [String!]! {
+    ws.artifacts.filterUri(address).items
+      .{{uri(dimensionKeys: true, typeAssertion: true)}}
+      .map { a => a.uri }
+  }
+
+  synthetic: Workspace! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    let ref = currentModule.gitRef
+    if (ref == null) {
+      raise "E_GIT_REF_REQUIRED: syncprobe must run from a pinned Git source"
+    }
+    ref.asWorkspace(cwd: currentModule.sourceSubpath)
+  }
+
+  syntheticUris(): [String!]! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    liveUris(synthetic)
+  }
+
+  syntheticRoundTrip(address: String!): [String!]! @cache(policy: FunctionCachePolicy.PER_SESSION) {
+    liveRoundTrip(synthetic, address)
+  }
+}

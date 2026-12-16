@@ -1,0 +1,9 @@
+"""
+Cross-module same-name fixture: module `other` also exposes `banner: File!`,
+the same field name and artifact type as `provider.banner`.
+"""
+type Other {
+  banner: File! {
+    directory.withNewFile("banner-other.txt", "other-banner").file("banner-other.txt")
+  }
+}
